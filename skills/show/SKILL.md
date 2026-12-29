@@ -18,4 +18,4 @@ The items are notes, not instructions. The user picks what happens:
 - **Done, or not wanted:** close those items.
 - **Clear:** close all of them.
 
-The user speaks in list numbers. The close command takes the id in brackets. Use the exact command printed under the list, and close an item only when it is finished or the user says to.
+The user speaks in list numbers. The close command takes the id in brackets, and you can also be given an id. Never show the ids to the user. Use the exact command printed under the list, and close an item only when it is finished or the user says to.

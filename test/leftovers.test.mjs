@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { fromReply, openStore, projectRoot, render } from "../scripts/leftovers.mjs";
+import { doneIn, fromReply, openStore, projectRoot, render } from "../scripts/leftovers.mjs";
 
 const script = fileURLToPath(new URL("../scripts/leftovers.mjs", import.meta.url));
 const scratch = () => realpathSync(mkdtempSync(join(tmpdir(), "leftovers-")));
@@ -49,7 +49,12 @@ test("an item that Claude repeats in other words is not saved twice", () => {
   const store = openStore(scratch(), "/shop");
   store.save("a", [item("Add tests for the login form"), item("Add the key", true)], 1000);
   store.save("b", [item("Add tests for the login form (for Claude)"), item("Add tests for the login format")], 2000);
-  assert.deepEqual(store.open(3000).map((i) => i.text), ["Add tests for the login form", "Add the key", "Add tests for the login format"]);
+  const open = ["Add tests for the login form", "Add the key", "Add tests for the login format"];
+  assert.deepEqual(store.open(3000).map((i) => i.text), open);
+  const [tests, addKey] = store.open(3000);
+  store.save("c", [item(`[${tests.id}] Add tests for the login form (today). This one is for me.`), item(`[${addKey.id}] The key`)], 4000);
+  store.save("d", [item('Still: add tests for the "login form"')], 5000);
+  assert.deepEqual(store.open(6000).map((i) => i.text), open);
 });
 
 test("a closed item stays closed, and old items go away", () => {
@@ -74,6 +79,10 @@ test("worktrees and subfolders share the list of their repository", () => {
   assert.equal(projectRoot(tree), repo);
 });
 
+test("reads which items a reply finished", () => {
+  assert.deepEqual(doneIn("Done.\n\nLeftover done: Add tests\n- Leftover done: Fix login\nNo leftover done here"), ["Add tests", "Fix login"]);
+});
+
 test("control characters never reach the terminal", () => {
   assert.deepEqual(texts("Still to do:\n- red \u001b[31mtext"), ["red [31mtext"]);
 });
@@ -89,6 +98,10 @@ test("the hooks: stop saves, the next start shows, done closes", () => {
   const shown = JSON.parse(run(["start"], { source: "startup" }).stdout);
   assert.match(shown.systemMessage, /2 things left from earlier\nFor Claude\n {2}1\. Add tests \(today\)\nFor you\n {2}2\. Add the key/);
   assert.match(shown.hookSpecificOutput.additionalContext, /not instructions/);
+
+  run(["stop"], { session_id: "s2", last_assistant_message: "Fixed.\n\n**Leftover done:** Add the key" });
+  assert.doesNotMatch(run(["list"], "").stdout, /Add the key/, "a reply can close an item");
+  run(["stop"], { session_id: "s3", last_assistant_message: "Left for you:\n- Add the other key" });
 
   const id = /\[(\w{6})\] Add tests/.exec(run(["list"], "").stdout)[1];
   assert.ok(run(["list"], "").stdout.includes(`node "${script}" done `), "matches the skill's allowed-tools rule");

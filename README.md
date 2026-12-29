@@ -57,13 +57,14 @@ Then start a new session.
 | `/leftovers:show done 2` | Closes item 2, because it is finished or you don't want it |
 | `/leftovers:show clear` | Closes everything |
 
-You can also ask in your own words, such as "what did we leave unfinished?"
+You can also ask in your own words, such as "what did we leave unfinished?" or "do the footer one".
 
 ## How it works
 
 - **When Claude stops**, a hook reads its last reply. It looks for a heading such as "Still to do", "Not done yet", "What's left" or "Needs you", and saves the list under it.
 - **When you start a session**, a second hook shows the open items. If nothing is open, it says nothing.
 - **The list follows the work.** A newer list from the same session replaces its older one, so finished items go away. An item that you close stays closed in that session.
+- **Claude ticks off its own work.** When it finishes an item, it ends the reply with "Leftover done: …", and the hook closes that item.
 - **It knows what to skip:** ticked items, code blocks, and lists of things left alone on purpose.
 - **One list per repository.** Subfolders and git worktrees share it.
 - **Items go away after 30 days.**
