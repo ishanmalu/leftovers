@@ -1,0 +1,10 @@
+{
+  "name": "leftovers",
+  "version": "0.1.0",
+  "description": "Remembers what Claude said it did not finish, and shows it when you come back.",
+  "author": { "name": "Ishan Malu", "url": "https://github.com/ishanmalu" },
+  "homepage": "https://github.com/ishanmalu/leftovers",
+  "repository": "https://github.com/ishanmalu/leftovers",
+  "license": "MIT",
+  "keywords": ["todo", "unfinished", "session", "hooks", "productivity"]
+}

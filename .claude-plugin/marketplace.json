@@ -1,0 +1,12 @@
+{
+  "name": "leftovers",
+  "description": "Remembers what Claude said it did not finish",
+  "owner": { "name": "Ishan Malu", "url": "https://github.com/ishanmalu" },
+  "plugins": [
+    {
+      "name": "leftovers",
+      "source": "./",
+      "description": "Remembers what Claude said it did not finish, and shows it when you come back."
+    }
+  ]
+}
