@@ -1,16 +1,18 @@
+<img alt="Leftovers. What Claude didn't finish, waiting when you come back. A plugin for Claude Code." src="docs/hero.svg" width="100%">
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
-    <img alt="Leftovers. What Claude didn't finish, waiting when you come back." src="docs/hero-light.svg" width="100%">
-  </picture>
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#commands">Commands</a> &nbsp;·&nbsp;
+  <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
+  <a href="#limits">Limits</a> &nbsp;·&nbsp;
+  <a href="https://ishanmalu.dev">ishanmalu.dev</a>
 </p>
 
-Leftovers is a small plugin for [Claude Code](https://code.claude.com). Claude often ends a long task with a "Still to do" list, and that list is gone when you close the session. Leftovers saves it, and shows it the next time you open the project.
+Claude often ends a long task with a "Still to do" list. Close the session, and that list is gone.
 
-| Start | Use | Know |
-| --- | --- | --- |
-| [Install](#install) | [How it works](#how-it-works) | [What it does to your setup](#what-it-does-to-your-setup) |
-| [Try it](#try-it) | [Commands](#commands) | [Limits](#limits) |
+**Leftovers keeps it.** Open the project again, tomorrow or in two weeks, and the list is there. Pick an item, and Claude carries on.
+
+<img alt="3 things left from earlier. For Claude: add tests for the login form, and fix the layout on small screens. For you: choose the button colour. Then: /leftovers:show continue 1." src="docs/quests.svg" width="100%">
 
 ## Install
 
@@ -40,21 +42,10 @@ Then start a new session.
    - Fix the layout on small screens
 
    **Left for you:**
-   - Add the Google key in the dashboard
+   - Choose the button colour
    ```
 
-2. Close the session. Come back tomorrow, and you see:
-
-   ```text
-   3 things left from earlier
-   For Claude
-     1. Add tests for the login form (yesterday)
-     2. Fix the layout on small screens (yesterday)
-   For you
-     3. Add the Google key in the dashboard (yesterday)
-   Type /leftovers:show to continue or close them.
-   ```
-
+2. Close the session. The next one opens with those three things.
 3. Type `/leftovers:show continue 1`, and Claude picks it up.
 
 ## Commands
@@ -79,12 +70,15 @@ You can also ask in your own words, such as "what did we leave unfinished?"
 
 Nothing starts on its own. Claude works on an item only when you ask.
 
-## What it does to your setup
+<details>
+<summary><b>What it does to your setup</b></summary>
 
 - **Hooks:** two, on `Stop` and `SessionStart`. A hook that fails never stops your work.
 - **Files:** it writes only to its own folder in `~/.claude/plugins/data/`. Your repository is not touched. Claude Code deletes the folder when you uninstall the plugin.
 - **Privacy:** there is no server, account or telemetry, and the hooks make no network or model calls. The items that you see at the start are also given to Claude as part of your session.
 - **Tokens:** about 50 in every session, for the description of the command. A session that starts with open items also gets a short note, with at most 10 items.
+
+</details>
 
 ## Limits
 
@@ -94,7 +88,8 @@ Nothing starts on its own. Claude works on an item only when you ask.
 
 A heading that it missed, or a list that it should have skipped? [Open an issue](https://github.com/ishanmalu/leftovers/issues) with the heading.
 
-## Development
+<details>
+<summary><b>Development</b></summary>
 
 There are no dependencies and no build step. The code is one file, [`scripts/leftovers.mjs`](scripts/leftovers.mjs).
 
@@ -104,10 +99,10 @@ claude --plugin-dir .            # try your copy in a session
 claude plugin validate .         # check the plugin files
 ```
 
-## From the same kitchen
+</details>
 
-Leftovers began as a feature of [Corral](https://github.com/ishanmalu/corral), a free Mac app for running all your coding agents in one place. There, leftovers from every chat land on one task board.
+## Side quest
 
-## License
+Leftovers is one of my [side quests](https://ishanmalu.dev). It began as a feature of [Corral](https://github.com/ishanmalu/corral), a free Mac app for running all your coding agents in one place, where leftovers from every chat land on one task board.
 
-[MIT](LICENSE). Leftovers is an independent project, not made or endorsed by Anthropic.
+[MIT](LICENSE) · by [Ishan Malu](https://ishanmalu.dev) · an independent project, not made or endorsed by Anthropic
